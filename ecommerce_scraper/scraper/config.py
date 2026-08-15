@@ -1,3 +1,6 @@
+import os
+
+
 DEFAULT_URLS = {
     "flipkart": "https://www.flipkart.com/product/p/item?pid={id}",
     "myntra": "https://www.myntra.com/{id}",
@@ -20,3 +23,8 @@ DEFAULT_FIELDS = [
     "resolved_url",
     "reason",
 ]
+
+BROWSER_CHANNEL = os.getenv("PLAYWRIGHT_BROWSER_CHANNEL", "chrome").strip() or None
+BROWSER_EXECUTABLE_PATH = (
+    os.getenv("PLAYWRIGHT_CHROME_EXECUTABLE_PATH", "").strip() or None
+)

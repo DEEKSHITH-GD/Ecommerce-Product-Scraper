@@ -115,7 +115,13 @@ def get_json_ld_objects(html):
         else:
             objects.append(parsed)
 
-    return objects
+    expanded = []
+    for item in objects:
+        expanded.append(item)
+        if isinstance(item, dict) and isinstance(item.get("@graph"), list):
+            expanded.extend(item["@graph"])
+
+    return expanded
 
 
 def normalize_breadcrumb(text):

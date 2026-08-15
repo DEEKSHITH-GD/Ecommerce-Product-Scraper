@@ -51,12 +51,20 @@ Install dependencies:
 
 ```powershell
 pip install -r requirements.txt
-playwright install chromium
 ```
 
 Start the app:
 
 ```powershell
+streamlit run app.py
+```
+
+The scraper uses your local Google Chrome installation by default. If Chrome is
+installed in a non-standard location, set `PLAYWRIGHT_CHROME_EXECUTABLE_PATH`
+before starting the app:
+
+```powershell
+$env:PLAYWRIGHT_CHROME_EXECUTABLE_PATH="C:\Path\To\chrome.exe"
 streamlit run app.py
 ```
 
